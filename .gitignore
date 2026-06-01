@@ -1,0 +1,12 @@
+# Ignore SDR Data files
+*.iq
+*.dat
+*.bin
+
+# Ignore Python Cache and Virtual Environments
+__pycache__/
+.sdr/
+*.pyc
+
+# Ignore Jupyter Checkpoints
+.ipynb_checkpoints/
