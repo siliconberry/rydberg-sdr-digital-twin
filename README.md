@@ -88,5 +88,26 @@ If deploying this code in a physical physics laboratory, ensure the following ha
     
     python3 generate_classical_tx.py --message_freq 10000 --duration 10
 
-
 **2. Broadcast via HackRF (Continuous):**
+*(Note: IF Gain is reduced to 20, and Amp is disabled to prevent receiver saturation).*
+    
+    hackrf_transfer -t classical_test_tone.iq -f 433000000 -s 2000000 -x 20 -R
+
+
+**3. Capture via RTL-SDR:**
+*(Note: Gain is manually locked to 10 dB to prevent AGC pumping).*
+    
+    rtl_sdr -f 433000000 -s 2000000 -g 10 -n 6000000 live_photodiode_stream.iq
+
+
+**4. Run HIL Engine to Demodulate:**
+    
+    python3 rydberg-hil-engine.py -i live_photodiode_stream.iq -t uint8 -s 2000000
+
+
+---
+
+## Investigator
+**Rajesh Thulasi** Research Scholar, Dept. of Computer Science and Engineering  
+Hindustan Institute of Technology and Science (HITS)  
+Chennai, India
